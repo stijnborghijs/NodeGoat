@@ -23,7 +23,8 @@ for i in $(seq 1 60); do
 done
 
 # 1. Login page shows the login form.
-if ! curl -fsS "$BASE/login" | grep -q 'name="userName"'; then
+LOGIN_PAGE="$(curl -fsS "$BASE/login")"
+if ! grep -q 'name="userName"' <<< "$LOGIN_PAGE"; then
     echo "FAIL: login page has no login form" >&2
     exit 1
 fi
@@ -43,7 +44,8 @@ if [ "$CODE" != "302" ] || [[ "$LOCATION" != *"/dashboard" ]]; then
     exit 1
 fi
 
-if ! curl -fsS -b "$JAR" "$BASE/dashboard" | grep -q 'John'; then
+DASHBOARD="$(curl -fsS -b "$JAR" "$BASE/dashboard")"
+if ! grep -q 'John' <<< "$DASHBOARD"; then
     echo "FAIL: dashboard does not show the logged-in user" >&2
     exit 1
 fi
