@@ -1,0 +1,21 @@
+# Render Blueprint: two free web services for the Aikido Deploy demo.
+# - nodegoat-staging deploys the "staging" branch
+# - nodegoat-production deploys the "master" branch
+services:
+  - type: web
+    name: nodegoat-staging
+    runtime: docker
+    plan: free
+    branch: staging
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /login
+    autoDeploy: true
+
+  - type: web
+    name: nodegoat-production
+    runtime: docker
+    plan: free
+    branch: master
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /login
+    autoDeploy: true

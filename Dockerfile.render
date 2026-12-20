@@ -1,0 +1,21 @@
+# NodeGoat + MongoDB 4.4 in one container, for a free Render web service.
+# NodeGoat uses the old mongodb 2.x driver, so it needs an old MongoDB server.
+
+FROM node:14-bullseye-slim AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --production --no-audit --no-fund
+COPY . .
+
+FROM mongo:4.4
+COPY --from=build /usr/local/bin/node /usr/local/bin/node
+WORKDIR /app
+COPY --from=build /app /app
+
+ENV NODE_ENV=production \
+    PORT=10000 \
+    MONGODB_URI=mongodb://127.0.0.1:27017/nodegoat
+
+EXPOSE 10000
+ENTRYPOINT []
+CMD ["bash", "scripts/start-with-mongo.sh"]
